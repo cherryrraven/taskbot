@@ -8,13 +8,15 @@ import time
 import threading
 
 # ─── الإعدادات ───────────────────────────────────────────────────────────────
-BOT_TOKEN = "8628066766:AAF63X31v3U8zC9AWD8u5XFB7dg_P1M0VPE"
-SHEET_ID = "1cmbeVBV2muxuRWy--HGXfx05UB_CaF-14xfdCI0n0xE"
-CREDENTIALS_FILE = "credentials.json"
+import os
+import json
+
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+SHEET_ID = os.environ.get("SHEET_ID")"
 
 # ─── الاتصال بجوجل شيتس ──────────────────────────────────────────────────────
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
-creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=SCOPES)
+creds = Credentials.from_service_account_info(json.loads(os.environ.get("GOOGLE_CREDENTIALS")), scopes=SCOPES)
 gc = gspread.authorize(creds)
 sh = gc.open_by_key(SHEET_ID)
 ws = sh.sheet1
