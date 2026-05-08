@@ -12,7 +12,7 @@ import os
 import json
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
-SHEET_ID = os.environ.get("SHEET_ID")"
+SHEET_ID = os.environ.get("SHEET_ID")
 
 # ─── الاتصال بجوجل شيتس ──────────────────────────────────────────────────────
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
