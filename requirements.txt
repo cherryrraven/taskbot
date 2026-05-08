@@ -1,4 +1,5 @@
+telebot
 pyTelegramBotAPI
 gspread
 google-auth
-openpyxl
+schedule
